@@ -242,7 +242,7 @@ We introduced MA Agent Kernel Intelligence (MAKI), the first AI agent kernel arc
 ## References
 
 - Mei, K., Li, Z., Xu, S., Ye, R., Ge, Y., and Zhang, Y. (2024). AIOS: LLM Agent Operating System. arXiv preprint arXiv:2403.16971. [COLM 2025]
-- Chen, Y. et al. (2024). Agents4PLC: Automating Closed-loop PLC Code Generation and Verification in Industrial Control Systems using LLM-based Agents. arXiv preprint arXiv:2410.14209.
+- Liu, Z. et al. (2024). Agents4PLC: Automating Closed-loop PLC Code Generation and Verification in Industrial Control Systems using LLM-based Agents. arXiv preprint arXiv:2410.14209.
 - Anonymous. (2024). AutoPLC: Generating Vendor-Aware Structured Text for Programmable Logic Controllers. arXiv preprint arXiv:2412.02410.
 - Anonymous. (2026). Trustworthy Agentic AI Requires Deterministic Architectural Boundaries. arXiv preprint arXiv:2602.09947.
 - Anonymous. (2026). From Craft to Kernel: A Governance-First Execution Architecture and Semantic ISA for Agentic Computers. arXiv preprint arXiv:2604.18652.
