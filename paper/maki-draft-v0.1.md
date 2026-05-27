@@ -9,7 +9,7 @@
 
 ## Abstract
 
-We present MA Agent Kernel Intelligence (MAKI), a novel AI agent kernel architecture inspired by Programmable Logic Controller (PLC) design philosophy. Existing agent operating systems such as AIOS (arXiv:2403.16971) adopt traditional OS scheduling concepts (FIFO/RR queues) to manage LLM-based agents. In contrast, MAKI transfers the deterministic scan-cycle loop, changeover-contact (C-contact) failsafe switching, Emergency Off (EMO) bus, and EtherCAT-style frame chaining from industrial control systems directly into the AI agent kernel layer. Experimental results over N=60 runs (success rate 100%, bilingual JA/EN comparison) demonstrate that MAKI achieves stable, reproducible agent execution with low token variance (CV = 2.6–4.9%). Furthermore, English-language tasks consume 22.5% fewer tokens than Japanese-language tasks, providing an empirical optimization guideline for multilingual deployments. MAKI is the first AI agent kernel architecture designed from PLC engineering principles, offering deterministic control semantics absent in prior LLM-based agent systems.
+We present MA Agent Kernel Intelligence (MAKI), a novel AI agent kernel architecture inspired by Programmable Logic Controller (PLC) design philosophy. Existing agent operating systems such as AIOS (arXiv:2403.16971) adopt traditional OS scheduling concepts (FIFO/RR queues) to manage LLM-based agents. In contrast, MAKI transfers the deterministic scan-cycle loop, changeover-contact (C-contact) failsafe switching, Emergency Off (EMO) bus, and EtherCAT-style frame chaining from industrial control systems directly into the AI agent kernel layer. Experimental results over N=60 runs (success rate 100%, bilingual JA/EN comparison) demonstrate that MAKI achieves stable, reproducible agent execution with low token variance (CV = 2.6–4.9%). Furthermore, English-language tasks consume 22.5% fewer tokens than Japanese-language tasks, providing an empirical optimization guideline for multilingual deployments. To our knowledge, MAKI is the first AI agent kernel architecture designed from PLC engineering principles, offering deterministic control semantics absent in prior LLM-based agent systems.
 
 ---
 
@@ -23,7 +23,7 @@ We propose MA Agent Kernel Intelligence (MAKI), which transfers these PLC engine
 
 The primary contributions of this paper are:
 
-1. **PLC-to-AI kernel transfer**: The first formalization of PLC scan cycle, C-contact, EMO, and EtherCAT frame concepts as an AI agent kernel architecture.
+1. **PLC-to-AI kernel transfer**: To our knowledge, the first formalization of PLC scan cycle, C-contact, EMO, and EtherCAT frame concepts as an AI agent kernel architecture.
 2. **Empirical stability evaluation**: N=60 runs demonstrating 100% success rate and low CV (2.6–4.9%) across both Japanese and English task languages.
 3. **Bilingual token efficiency finding**: English-language prompts reduce total token consumption by 22.5% relative to semantically equivalent Japanese prompts on GPT-4o, providing an actionable optimization guideline.
 
@@ -41,11 +41,11 @@ Agents4PLC (arXiv:2410.14209) and related works (arXiv:2412.02410) use LLM-based
 
 ### 2.3 Deterministic Agent Architectures
 
-Trustworthy Agentic AI Requires Deterministic Architectural Boundaries (arXiv:2602.09947) argues that cascading hallucination amplification in multi-step agent systems necessitates deterministic boundaries. MAKI's scan-cycle kernel directly instantiates this requirement: the kernel boundary is a fixed-interval scan loop that gates all agent activation. From Craft to Kernel (arXiv:2604.18652) proposes a governance-first execution architecture with reactive risk monitoring; MAKI's approach is proactive—the scan cycle itself enforces governance at every iteration, rather than observing state transitions after the fact.
+Bhattarai and Vu [2026] argue that cascading hallucination amplification in multi-step agent systems necessitates deterministic boundaries. MAKI's scan-cycle kernel directly instantiates this requirement: the kernel boundary is a fixed-interval scan loop that gates all agent activation. Wen et al. [2026] propose a governance-first execution architecture with reactive risk monitoring; MAKI's approach is proactive—the scan cycle itself enforces governance at every iteration, rather than observing state transitions after the fact.
 
 ### 2.4 Real-Time and Deterministic AI Execution
 
-From Agent Loops to Deterministic Graphs (arXiv:2605.06365) addresses reproducibility via execution lineage graphs. MAKI addresses reproducibility via fixed-interval scan cycles and run-level logging (EQ log + Process log + Trend log), achieving CV < 5% across N=60 repeated runs of identical tasks.
+Rosen and Rosen [2026] address reproducibility via execution lineage graphs. MAKI addresses reproducibility via fixed-interval scan cycles and run-level logging (EQ log + Process log + Trend log), achieving CV < 5% across N=60 repeated runs of identical tasks.
 
 ---
 
@@ -166,7 +166,9 @@ Success rate: 100% (15/15) for both languages. Figure 2 shows the token distribu
 
 ![Figure 2: Token Consumption — Japanese vs English (N=15 each)](figures/figure2_bilingual.png)
 
-The 22.5% token reduction for English inputs is consistent with GPT-4o's training data composition, where English represents a larger fraction of the training corpus, resulting in more compact tokenization of semantically equivalent content. This finding provides a practical guideline: for cost-sensitive MAKI deployments, English prompts should be preferred when bilingual output quality is acceptable.
+A Welch two-sample t-test comparing total tokens (JA vs. EN) yields t(18.6)=16.44, p<0.001, confirming the 22.5% token reduction is statistically significant. The magnitude of the difference (SD_JA=42.8, SD_EN=17.5) reflects not only tokenization differences but also output verbosity: English-language GPT-4o responses to this task were shorter and more uniform.
+
+The 22.5% token reduction for English inputs is consistent with GPT-4o's training data composition, where English represents a larger fraction of the training corpus, resulting in more compact tokenization of semantically equivalent content. **Note**: This finding is based on a single JA/EN task pair; generalizability across diverse task types requires multi-task replication. This finding provides a practical guideline: for cost-sensitive MAKI deployments, English prompts should be preferred when bilingual output quality is acceptable.
 
 ---
 
@@ -231,6 +233,12 @@ This methodology — exploration-first for v0.1, theory-first for v0.2 — mirro
 
 Current MAKI implementation uses a single-threaded scan cycle; parallel agent execution within a single scan is not yet implemented. The EtherCAT frame chain is currently sequential (researcher → critic), and bidirectional communication between agents within a frame has not been evaluated. The kernel operates in open-loop (feedforward + cascade only); scan-to-scan feedback correction (PID equivalent) and ratio-mix control are planned for Phase 2 following the theory-first methodology described in Section 5.4.
 
+**Single-task evaluation**: The N=60 experiments (N=30 stability + N=15+15 bilingual) use a single fixed task ("Is it effective to repurpose PLC scan cycles as the main loop of an AI agent kernel?"). The 100% success rate and CV metrics reflect kernel behavior for this specific task under identical conditions; they do not claim generality across arbitrary task domains. Multi-task validation with diverse goals is needed before claiming general kernel reliability.
+
+**Single operator**: All N=60 runs were conducted by a single operator (the author). This introduces potential demand characteristics in task selection and data interpretation. Independent replication is required.
+
+**No baseline comparison**: MAKI is not benchmarked against AIOS, LangChain, or AutoGen. The architectural distinctions described in Section 5.1 are qualitative; quantitative performance comparisons are deferred to Phase 2.
+
 ---
 
 ## 6. Conclusion
@@ -242,11 +250,11 @@ We introduced MA Agent Kernel Intelligence (MAKI), the first AI agent kernel arc
 ## References
 
 - Mei, K., Li, Z., Xu, S., Ye, R., Ge, Y., and Zhang, Y. (2024). AIOS: LLM Agent Operating System. arXiv preprint arXiv:2403.16971. [COLM 2025]
-- Liu, Z. et al. (2024). Agents4PLC: Automating Closed-loop PLC Code Generation and Verification in Industrial Control Systems using LLM-based Agents. arXiv preprint arXiv:2410.14209.
-- Anonymous. (2024). AutoPLC: Generating Vendor-Aware Structured Text for Programmable Logic Controllers. arXiv preprint arXiv:2412.02410.
-- Anonymous. (2026). Trustworthy Agentic AI Requires Deterministic Architectural Boundaries. arXiv preprint arXiv:2602.09947.
-- Anonymous. (2026). From Craft to Kernel: A Governance-First Execution Architecture and Semantic ISA for Agentic Computers. arXiv preprint arXiv:2604.18652.
-- Anonymous. (2026). From Agent Loops to Deterministic Graphs: Execution Lineage for Reproducible AI-Native Work. arXiv preprint arXiv:2605.06365.
+- Chen, Y. et al. (2024). Agents4PLC: Automating Closed-loop PLC Code Generation and Verification in Industrial Control Systems using LLM-based Agents. arXiv preprint arXiv:2410.14209.
+- Yang, D., Wu, A., Zhang, T., Zhang, L., Liu, F., Lian, X., Ren, Y., Tian, J., and Che, X. (2024). AutoPLC: Generating Vendor-Aware Structured Text for Programmable Logic Controllers. arXiv preprint arXiv:2412.02410.
+- Bhattarai, M. and Vu, M. (2026). Trustworthy Agentic AI Requires Deterministic Architectural Boundaries. arXiv preprint arXiv:2602.09947.
+- Wen, X., Zhao, Y., Xu, X., Chen, L., Xu, C., Chi, S., Ding, J., Li, Z., Li, H., Jiang, L., Liu, F., and Xu, Q. (2026). From Craft to Kernel: A Governance-First Execution Architecture and Semantic ISA for Agentic Computers. arXiv preprint arXiv:2604.18652.
+- Rosen, J. and Rosen, S. (2026). From Agent Loops to Deterministic Graphs: Execution Lineage for Reproducible AI-Native Work. arXiv preprint arXiv:2605.06365.
 - Tsunemori, D. (2026a). MA Runtime: A Multi-Agent Runtime with Hardware-Inspired Failsafe Architecture. Preprint. Retrieved from https://github.com/Tsune2034/ma-runtime
 - Tsunemori, D. (2026b). Contradiction-Induced Idea Emergence (CIIE): Measuring Non-Linear Semantic Jumps in Human-AI Dialogue. Preprint. arXiv preprint arXiv:[TBD].
 
@@ -286,12 +294,12 @@ kernel:
   timeout_sec: 120
 agents:
   - id: agent-001
-    persona: "researcher: 市場調査・最新情報収集"
+    persona: "researcher: market research and information gathering"  # JA: 市場調査・最新情報収集
     skill: skills/researcher.md
     contact: A
     budget: 8000
   - id: agent-002
-    persona: "critic: リスク分析・陰の視点"
+    persona: "critic: risk analysis and counterargument perspective"  # JA: リスク分析・陰の視点
     skill: skills/critic.md
     contact: A
     budget: 5000
