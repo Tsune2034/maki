@@ -1,0 +1,724 @@
+{
+  "experiment": "MAKI Bilingual Production Run",
+  "date": "2026-05-27",
+  "N_each": 15,
+  "N_total": 30,
+  "task_JA": "PLCスキャンサイクルをAIエージェントカーネルのループに転用する設計は有効か？根拠を含めて100字以内で答えてください。",
+  "task_EN": "Is it effective to repurpose PLC scan cycles as the main loop of an AI agent kernel? Answer in under 100 characters with reasoning.",
+  "stats": {
+    "JA": {
+      "success_rate_pct": 100.0,
+      "researcher_tokens": {
+        "mean": 361.7,
+        "std": 7.8,
+        "cv": 2.2,
+        "min": 350,
+        "max": 375
+      },
+      "critic_tokens": {
+        "mean": 511.3,
+        "std": 39.5,
+        "cv": 7.7,
+        "min": 456,
+        "max": 579
+      },
+      "total_tokens": {
+        "mean": 872.9,
+        "std": 42.8,
+        "cv": 4.9,
+        "min": 811,
+        "max": 945
+      },
+      "researcher_elapsed_s": {
+        "mean": 2.2,
+        "std": 0.6,
+        "cv": 25.9,
+        "min": 1.6,
+        "max": 3.7
+      },
+      "critic_elapsed_s": {
+        "mean": 2.7,
+        "std": 0.7,
+        "cv": 24.4,
+        "min": 1.9,
+        "max": 4.2
+      },
+      "n_ok": 15
+    },
+    "EN": {
+      "success_rate_pct": 100.0,
+      "researcher_tokens": {
+        "mean": 297.6,
+        "std": 1.7,
+        "cv": 0.6,
+        "min": 295,
+        "max": 300
+      },
+      "critic_tokens": {
+        "mean": 379.1,
+        "std": 16.7,
+        "cv": 4.4,
+        "min": 350,
+        "max": 406
+      },
+      "total_tokens": {
+        "mean": 676.7,
+        "std": 17.5,
+        "cv": 2.6,
+        "min": 645,
+        "max": 702
+      },
+      "researcher_elapsed_s": {
+        "mean": 1.7,
+        "std": 1.0,
+        "cv": 57.6,
+        "min": 0.98,
+        "max": 4.98
+      },
+      "critic_elapsed_s": {
+        "mean": 2.2,
+        "std": 0.5,
+        "cv": 23.3,
+        "min": 1.58,
+        "max": 3.67
+      },
+      "n_ok": 15
+    }
+  },
+  "runs": {
+    "JA": [
+      {
+        "run_no": 1,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:46:45.096924",
+        "researcher": {
+          "tokens": 374,
+          "elapsed": 2.52,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルの概念をAIエージェントカーネルのループに転用することは、リアルタイム制御や効率的な処理シーケンスの管理に有用と考えられます。ただし、AI..."
+        },
+        "critic": {
+          "tokens": 536,
+          "elapsed": 2.36,
+          "contact": "A",
+          "success": true,
+          "output": "- リスク・問題点\n  1. AIの計算複雑性: AIエージェントカーネルでのPLCスキャンサイクルの転用は、計算複雑性を増加させる可能性があり、システムのパフ..."
+        },
+        "total_tokens": 910,
+        "success": true
+      },
+      {
+        "run_no": 2,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:46:50.478876",
+        "researcher": {
+          "tokens": 357,
+          "elapsed": 1.8,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルの効率的な処理能力は、AIエージェントカーネルのリアルタイム要件に適合し、結果的に応答性と安定性を向上させる根拠となります。confide..."
+        },
+        "critic": {
+          "tokens": 498,
+          "elapsed": 1.9,
+          "contact": "A",
+          "success": true,
+          "output": "- リスク・問題点\n  1. 現在のスキャンサイクルの効率が具体的にどのようにAIエージェントに影響を与えるのかの詳細が不足しています。これは誤解を生む可能性が..."
+        },
+        "total_tokens": 855,
+        "success": true
+      },
+      {
+        "run_no": 3,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:46:54.682811",
+        "researcher": {
+          "tokens": 353,
+          "elapsed": 1.88,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルのAIエージェントカーネルへの転用は、リアルタイム性と信頼性の向上に寄与します。これにより、予測精度や応答速度が改善されます。confid..."
+        },
+        "critic": {
+          "tokens": 484,
+          "elapsed": 2.26,
+          "contact": "A",
+          "success": true,
+          "output": "- リアルタイム性の重要性により、AIエージェントの決定にタイムクリティカルな要素が求められる場合、従来のスキャンサイクルでは遅延を許容できない可能性があります..."
+        },
+        "total_tokens": 837,
+        "success": true
+      },
+      {
+        "run_no": 4,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:46:59.328234",
+        "researcher": {
+          "tokens": 369,
+          "elapsed": 2.35,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルの順序制御特性をAIエージェントカーネルに適用することで、効率的なタスク管理とリアルタイム性の向上が期待されます。特に、均一なタスク実行が..."
+        },
+        "critic": {
+          "tokens": 456,
+          "elapsed": 2.18,
+          "contact": "A",
+          "success": true,
+          "output": "- リアルタイム性の向上についての具体的な説明が不足しているため、AIエージェントカーネルに適用された際の実際のメリットが不明瞭である。\n- 均一なタスク実行が..."
+        },
+        "total_tokens": 825,
+        "success": true
+      },
+      {
+        "run_no": 5,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:04.370892",
+        "researcher": {
+          "tokens": 368,
+          "elapsed": 3.7,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルの設計をAIエージェントカーネルに転用することは、迅速かつ効率的なデータ処理機能を提供するため有効です。ただし、AIの複雑な要求に対応する..."
+        },
+        "critic": {
+          "tokens": 527,
+          "elapsed": 3.07,
+          "contact": "A",
+          "success": true,
+          "output": "- リスク・問題点\n  1. AIエージェントカーネルへのPLCスキャンサイクルの転用には、技術的な相違点があるため、適切なカスタマイズがなされない場合、パフォ..."
+        },
+        "total_tokens": 895,
+        "success": true
+      },
+      {
+        "run_no": 6,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:11.647639",
+        "researcher": {
+          "tokens": 366,
+          "elapsed": 1.6,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルをAIエージェントカーネルのループに転用する設計は、リアルタイム処理や状態管理が向上するため有効です。従来の堅牢な制御システムの手法が応用..."
+        },
+        "critic": {
+          "tokens": 579,
+          "elapsed": 3.14,
+          "contact": "A",
+          "success": true,
+          "output": "- PLCスキャンサイクルをAIエージェントカーネルに転用することにより、AIエージェントがPLC固有の制御システムの制約に影響を受ける可能性があります。これに..."
+        },
+        "total_tokens": 945,
+        "success": true
+      },
+      {
+        "run_no": 7,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:16.897877",
+        "researcher": {
+          "tokens": 356,
+          "elapsed": 1.63,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルのAIエージェントカーネルへの転用は、リアルタイム制御と正確なタスク管理が必要なため有効です。これにより効率的なデータ処理が可能です。co..."
+        },
+        "critic": {
+          "tokens": 561,
+          "elapsed": 4.2,
+          "contact": "A",
+          "success": true,
+          "output": "- リスク・問題点\n  1. リアルタイム制御が必要な環境でAIエージェントカーネルを使用する場合、システムの遅延や誤動作が発生するリスクがあります。特に、AI..."
+        },
+        "total_tokens": 917,
+        "success": true
+      },
+      {
+        "run_no": 8,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:23.229057",
+        "researcher": {
+          "tokens": 365,
+          "elapsed": 3.12,
+          "contact": "A",
+          "success": true,
+          "output": "AIエージェントカーネルにPLCスキャンサイクルを転用する設計は、リアルタイム性の向上や確定的処理の実現に貢献するため有効です。ただし、設計の複雑化が懸念されま..."
+        },
+        "critic": {
+          "tokens": 562,
+          "elapsed": 2.82,
+          "contact": "A",
+          "success": true,
+          "output": "- テクノロジーの複雑化は、システムの保守性や拡張性に悪影響を及ぼす可能性がある。新しい技術を追加することで、技術的負債が増加し、将来的な変更が困難になることが..."
+        },
+        "total_tokens": 927,
+        "success": true
+      },
+      {
+        "run_no": 9,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:29.684421",
+        "researcher": {
+          "tokens": 354,
+          "elapsed": 1.76,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルの周期的かつリアルタイム性をAIエージェントのループに活用すれば、高い効率と安定性が期待できます。特に産業オートメーションで効果的です。c..."
+        },
+        "critic": {
+          "tokens": 457,
+          "elapsed": 2.32,
+          "contact": "A",
+          "success": true,
+          "output": "- リアルタイム性の要求が増すことで、AIエージェントのループの処理能力に過剰な負担がかかり、遅延が発生する可能性があります。\n- AIエージェントがサイバー攻..."
+        },
+        "total_tokens": 811,
+        "success": true
+      },
+      {
+        "run_no": 10,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:34.276289",
+        "researcher": {
+          "tokens": 355,
+          "elapsed": 1.86,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルの転用は、リアルタイム処理や高信頼性が求められるAIエージェントで有効。特に決定論的な動作が重要な場面で効果的です。confidence:..."
+        },
+        "critic": {
+          "tokens": 459,
+          "elapsed": 2.38,
+          "contact": "A",
+          "success": true,
+          "output": "- PLCスキャンサイクルの転用がリアルタイムAIエージェントにおいてどのように具体的に適用されるのかが不明確であり、誤解を招く可能性があります。\n- 高信頼性..."
+        },
+        "total_tokens": 814,
+        "success": true
+      },
+      {
+        "run_no": 11,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:39.022074",
+        "researcher": {
+          "tokens": 366,
+          "elapsed": 2.16,
+          "contact": "A",
+          "success": true,
+          "output": "PLCのスキャンサイクルをAIエージェントカーネルに転用する設計は、リアルタイム制御と迅速なデータ処理が要求される場合に有効です。PLCの効率的な決定と安定性を..."
+        },
+        "critic": {
+          "tokens": 518,
+          "elapsed": 2.35,
+          "contact": "A",
+          "success": true,
+          "output": "- リスク・問題点:\n  1. PLCのスキャンサイクルは特定のリアルタイム要件のもとに設計されており、AIエージェントでの応用は異なるタスクやデータ型に適応で..."
+        },
+        "total_tokens": 884,
+        "success": true
+      },
+      {
+        "run_no": 12,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:44.038812",
+        "researcher": {
+          "tokens": 359,
+          "elapsed": 2.01,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルをAIエージェントカーネルのループに転用する設計は有効です。PLCのリアルタイム処理と信頼性を活かし、AIの意思決定プロセスを効率化できま..."
+        },
+        "critic": {
+          "tokens": 530,
+          "elapsed": 3.02,
+          "contact": "A",
+          "success": true,
+          "output": "- PLCスキャンサイクルをAIエージェントのループに転用することで、AIに本来のリアルタイム性や周期性が求められる場面で、十分な応答性が得られるか不明確である..."
+        },
+        "total_tokens": 889,
+        "success": true
+      },
+      {
+        "run_no": 13,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:49.578612",
+        "researcher": {
+          "tokens": 358,
+          "elapsed": 2.18,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルのループ設計はAIエージェントに適用可能で、効率性とリアルタイム応答性を向上させます。PLCの決定論的な処理は安定した応答を保証します。c..."
+        },
+        "critic": {
+          "tokens": 521,
+          "elapsed": 3.95,
+          "contact": "A",
+          "success": true,
+          "output": "- AIエージェントにPLCスキャンサイクルを適用する場合、従来のAIシステムと比較して柔軟性が欠ける可能性があります。PLCは特定のプロセスに特化しており、A..."
+        },
+        "total_tokens": 879,
+        "success": true
+      },
+      {
+        "run_no": 14,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:47:56.212795",
+        "researcher": {
+          "tokens": 350,
+          "elapsed": 2.09,
+          "contact": "A",
+          "success": true,
+          "output": "PLCスキャンサイクルの設計原理はAIエージェントカーネルの効率的なループ処理に有効です。リアルタイム制御と信頼性の向上が期待できます。confidence: ..."
+        },
+        "critic": {
+          "tokens": 478,
+          "elapsed": 2.26,
+          "contact": "A",
+          "success": true,
+          "output": "- リアルタイム制御をAIエージェントカーネルに適用する場合、実行環境の違いによりタイミングやスケジューリングが変動する可能性があり、予期しない遅延が発生するリ..."
+        },
+        "total_tokens": 828,
+        "success": true
+      },
+      {
+        "run_no": 15,
+        "lang": "JA",
+        "timestamp": "2026-05-27T17:48:01.073338",
+        "researcher": {
+          "tokens": 375,
+          "elapsed": 2.27,
+          "contact": "A",
+          "success": true,
+          "output": "PLCのスキャンサイクルをAIエージェントカーネルのループに転用することは、多くの分岐とプロセス制御をリアルタイムで処理できるため効率的です。これにより応答性が..."
+        },
+        "critic": {
+          "tokens": 503,
+          "elapsed": 2.41,
+          "contact": "A",
+          "success": true,
+          "output": "- リスク・問題点:\n  1. PLCのスキャンサイクルにAIエージェントカーネルを直接転用することは、スキャンサイクルのタイミング制約によりAIの柔軟性が制限..."
+        },
+        "total_tokens": 878,
+        "success": true
+      }
+    ],
+    "EN": [
+      {
+        "run_no": 1,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:06.273354",
+        "researcher": {
+          "tokens": 299,
+          "elapsed": 1.77,
+          "contact": "A",
+          "success": true,
+          "output": "Repurposing PLC scan cycles for AI kernels can enhance predictability but limits..."
+        },
+        "critic": {
+          "tokens": 395,
+          "elapsed": 2.54,
+          "contact": "A",
+          "success": true,
+          "output": "- Repurposing PLC scan cycles for AI kernels may limit the ability of the system..."
+        },
+        "total_tokens": 694,
+        "success": true
+      },
+      {
+        "run_no": 2,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:11.092864",
+        "researcher": {
+          "tokens": 300,
+          "elapsed": 1.23,
+          "contact": "A",
+          "success": true,
+          "output": "Repurposing PLC scan cycles can improve determinism but may limit AI's flexibili..."
+        },
+        "critic": {
+          "tokens": 397,
+          "elapsed": 2.11,
+          "contact": "A",
+          "success": true,
+          "output": "- Repurposing PLC scan cycles to improve determinism could potentially lead to a..."
+        },
+        "total_tokens": 697,
+        "success": true
+      },
+      {
+        "run_no": 3,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:14.938774",
+        "researcher": {
+          "tokens": 298,
+          "elapsed": 2.27,
+          "contact": "A",
+          "success": true,
+          "output": "It's effective; PLC scan cycles offer stable timing, aiding real-time AI decisio..."
+        },
+        "critic": {
+          "tokens": 362,
+          "elapsed": 1.74,
+          "contact": "A",
+          "success": true,
+          "output": "- The statement assumes that PLC scan cycles consistently provide stable timing ..."
+        },
+        "total_tokens": 660,
+        "success": true
+      },
+      {
+        "run_no": 4,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:19.454097",
+        "researcher": {
+          "tokens": 295,
+          "elapsed": 0.98,
+          "contact": "A",
+          "success": true,
+          "output": "Repurposing PLC scan cycles for AI can limit flexibility; other loops may be mor..."
+        },
+        "critic": {
+          "tokens": 369,
+          "elapsed": 2.19,
+          "contact": "A",
+          "success": true,
+          "output": "- Repurposing PLC scan cycles for AI tasks might result in increased response ti..."
+        },
+        "total_tokens": 664,
+        "success": true
+      },
+      {
+        "run_no": 5,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:23.127985",
+        "researcher": {
+          "tokens": 297,
+          "elapsed": 1.61,
+          "contact": "A",
+          "success": true,
+          "output": "Repurposing PLC scan cycles can boost AI efficiency but limits complex task hand..."
+        },
+        "critic": {
+          "tokens": 390,
+          "elapsed": 2.24,
+          "contact": "A",
+          "success": true,
+          "output": "- There is a risk that by repurposing PLC scan cycles for AI efficiency, it coul..."
+        },
+        "total_tokens": 687,
+        "success": true
+      },
+      {
+        "run_no": 6,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:27.486009",
+        "researcher": {
+          "tokens": 295,
+          "elapsed": 1.34,
+          "contact": "A",
+          "success": true,
+          "output": "Yes, it simplifies timing control, but may limit flexibility and scalability. Co..."
+        },
+        "critic": {
+          "tokens": 350,
+          "elapsed": 1.58,
+          "contact": "A",
+          "success": true,
+          "output": "- Limiting flexibility and scalability can be a significant issue if the system ..."
+        },
+        "total_tokens": 645,
+        "success": true
+      },
+      {
+        "run_no": 7,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:30.912266",
+        "researcher": {
+          "tokens": 300,
+          "elapsed": 1.36,
+          "contact": "A",
+          "success": true,
+          "output": "Using PLC scan cycles for AI loops is efficient for real-time tasks due to deter..."
+        },
+        "critic": {
+          "tokens": 382,
+          "elapsed": 1.97,
+          "contact": "A",
+          "success": true,
+          "output": "- PLC scan cycles may not provide the necessary computing power or flexibility r..."
+        },
+        "total_tokens": 682,
+        "success": true
+      },
+      {
+        "run_no": 8,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:34.739979",
+        "researcher": {
+          "tokens": 297,
+          "elapsed": 1.11,
+          "contact": "A",
+          "success": true,
+          "output": "Repurposing PLC scan cycles for AI can be efficient for real-time tasks. Confide..."
+        },
+        "critic": {
+          "tokens": 383,
+          "elapsed": 3.67,
+          "contact": "A",
+          "success": true,
+          "output": "- PLCs are traditionally designed for deterministic and time-critical tasks, int..."
+        },
+        "total_tokens": 680,
+        "success": true
+      },
+      {
+        "run_no": 9,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:40.019377",
+        "researcher": {
+          "tokens": 296,
+          "elapsed": 4.98,
+          "contact": "A",
+          "success": true,
+          "output": "Yes, it can streamline real-time processing but may limit AI complexity. Confide..."
+        },
+        "critic": {
+          "tokens": 406,
+          "elapsed": 2.59,
+          "contact": "A",
+          "success": true,
+          "output": "- リアルタイム処理を効率化するが、AIの複雑性を制限する可能性があるため、特定の用途での性能や能力が制約されるリスクがある。\n- 自信度が0.75であることか..."
+        },
+        "total_tokens": 702,
+        "success": true
+      },
+      {
+        "run_no": 10,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:48.094828",
+        "researcher": {
+          "tokens": 299,
+          "elapsed": 1.37,
+          "contact": "A",
+          "success": true,
+          "output": "Using PLC scan cycles for an AI kernel can optimize real-time processing, enhanc..."
+        },
+        "critic": {
+          "tokens": 360,
+          "elapsed": 1.67,
+          "contact": "A",
+          "success": true,
+          "output": "- PLC scan cycles are traditionally not designed for AI algorithms, which could ..."
+        },
+        "total_tokens": 659,
+        "success": true
+      },
+      {
+        "run_no": 11,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:51.647560",
+        "researcher": {
+          "tokens": 300,
+          "elapsed": 1.39,
+          "contact": "A",
+          "success": true,
+          "output": "Yes, PLC scan cycles ensure reliable timing and determinism, ideal for AI loop c..."
+        },
+        "critic": {
+          "tokens": 402,
+          "elapsed": 1.78,
+          "contact": "A",
+          "success": true,
+          "output": "- The statement assumes that PLC scan cycles inherently ensure reliable timing a..."
+        },
+        "total_tokens": 702,
+        "success": true
+      },
+      {
+        "run_no": 12,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:55.332062",
+        "researcher": {
+          "tokens": 298,
+          "elapsed": 1.69,
+          "contact": "A",
+          "success": true,
+          "output": "Repurposing PLC cycles may limit flexibility; AI kernels need adaptive, dynamic ..."
+        },
+        "critic": {
+          "tokens": 375,
+          "elapsed": 2.13,
+          "contact": "A",
+          "success": true,
+          "output": "- Repurposing PLC cycles might restrict the ability to quickly adapt to changing..."
+        },
+        "total_tokens": 673,
+        "success": true
+      },
+      {
+        "run_no": 13,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:48:59.668202",
+        "researcher": {
+          "tokens": 296,
+          "elapsed": 1.06,
+          "contact": "A",
+          "success": true,
+          "output": "Repurposing PLC scan cycles may reduce complexity but limits AI flexibility. Con..."
+        },
+        "critic": {
+          "tokens": 361,
+          "elapsed": 2.14,
+          "contact": "A",
+          "success": true,
+          "output": "- PLC scan cycles are typically designed for specific control tasks, and repurpo..."
+        },
+        "total_tokens": 657,
+        "success": true
+      },
+      {
+        "run_no": 14,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:49:03.378191",
+        "researcher": {
+          "tokens": 297,
+          "elapsed": 1.82,
+          "contact": "A",
+          "success": true,
+          "output": "Not ideal; PLC cycles are too rigid and slow, limiting AI dynamic response. Conf..."
+        },
+        "critic": {
+          "tokens": 378,
+          "elapsed": 2.18,
+          "contact": "A",
+          "success": true,
+          "output": "- The rigidity and slowness of PLC cycles might inhibit the AI's ability to adap..."
+        },
+        "total_tokens": 675,
+        "success": true
+      },
+      {
+        "run_no": 15,
+        "lang": "EN",
+        "timestamp": "2026-05-27T17:49:07.884990",
+        "researcher": {
+          "tokens": 297,
+          "elapsed": 1.31,
+          "contact": "A",
+          "success": true,
+          "output": "Repurposing may be effective, but scan cycle speeds may hinder AI adaptability. ..."
+        },
+        "critic": {
+          "tokens": 377,
+          "elapsed": 2.02,
+          "contact": "A",
+          "success": true,
+          "output": "- The statement \"scan cycle speeds may hinder AI adaptability\" suggests a potent..."
+        },
+        "total_tokens": 674,
+        "success": true
+      }
+    ]
+  }
+}

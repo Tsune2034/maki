@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.pyc
+.env
+*-config.js
+logs/maki_process_*.log

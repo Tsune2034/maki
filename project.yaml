@@ -1,0 +1,30 @@
+project: kairox
+version: "3.2"
+kernel:
+  scan_interval: 1.0
+  max_agents: 8
+  timeout_sec: 120
+
+agents:
+  - id: agent-001
+    persona: "researcher: 市場調査・最新情報収集"
+    skill: skills/researcher.md
+    contact: A
+    budget: 8000
+  - id: agent-002
+    persona: "engineer: 実装・デバッグ"
+    skill: skills/engineer.md
+    contact: A
+    budget: 6000
+  - id: agent-003
+    persona: "critic: リスク分析・陰の視点"
+    skill: skills/critic.md
+    contact: A
+    budget: 4000
+
+log:
+  eq:      logs/maki_eq.log
+  process: logs/maki_process_{date}.log
+  trend:   logs/maki_trend.csv
+  rotate_days: 30
+  delete_after_days: 90
