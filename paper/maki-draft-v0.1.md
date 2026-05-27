@@ -156,7 +156,7 @@ Results are shown in Table 2.
 |---|---|---|---|
 | researcher tokens | 361.7 | 297.6 | **−17.7%** |
 | researcher CV% | 2.2% | 0.6% | EN more stable |
-| critic tokens | 511.3 | 379.1 | **−25.9%** |
+| critic tokens | 511.3 | 379.1 | **−25.8%** |
 | critic CV% | 7.7% | 4.4% | EN more stable |
 | total tokens | 872.9 | 676.7 | **−22.5%** |
 | total CV% | 4.9% | 2.6% | EN more stable |
@@ -174,7 +174,7 @@ The 22.5% token reduction for English inputs is consistent with GPT-4o's trainin
 
 ### 5.1 MAKI vs. AIOS
 
-The key architectural distinction between MAKI and AIOS (Mei et al., 2024) lies in the scheduling and failsafe layers. AIOS adopts FIFO/RR scheduling from conventional OS design—a reasonable first approximation, but one that inherits the assumption of deterministic, uniform-latency tasks. LLM inference violates this assumption: response latency varies by 1–10× across runs for identical prompts (as observed in our experiments: researcher elapsed range 1.0–5.0 s). MAKI's scan-cycle kernel does not attempt to predict LLM latency; instead, it enforces a fixed-interval governance boundary that treats LLM inference as a black-box I/O device—exactly as PLCs treat physical sensors.
+The key architectural distinction between MAKI and AIOS (Mei et al., 2024) lies in the scheduling and failsafe layers. AIOS adopts FIFO/RR scheduling from conventional OS design—a reasonable first approximation, but one that inherits the assumption of deterministic, uniform-latency tasks. LLM inference violates this assumption: response latency varies by 1–10× across runs for identical prompts (as observed in our experiments: researcher elapsed range 1.6–7.8 s). MAKI's scan-cycle kernel does not attempt to predict LLM latency; instead, it enforces a fixed-interval governance boundary that treats LLM inference as a black-box I/O device—exactly as PLCs treat physical sensors.
 
 AIOS does not define a failsafe switching mechanism or an emergency stop bus. MAKI's C-contact and EMO Bus provide these properties, enabling graceful degradation (A→B contact) and hard stop (EMO) without manual intervention at the kernel level.
 
@@ -241,11 +241,12 @@ We introduced MA Agent Kernel Intelligence (MAKI), the first AI agent kernel arc
 
 ## References
 
-- Mei, K., Li, Z., Xu, S., Ye, R., Ge, Y., and Zhang, W. (2024). AIOS: LLM Agent Operating System. arXiv preprint arXiv:2403.16971. [COLM 2025]
+- Mei, K., Li, Z., Xu, S., Ye, R., Ge, Y., and Zhang, Y. (2024). AIOS: LLM Agent Operating System. arXiv preprint arXiv:2403.16971. [COLM 2025]
 - Chen, Y. et al. (2024). Agents4PLC: Automating Closed-loop PLC Code Generation and Verification in Industrial Control Systems using LLM-based Agents. arXiv preprint arXiv:2410.14209.
-- Anonymous. (2025). Trustworthy Agentic AI Requires Deterministic Architectural Boundaries. arXiv preprint arXiv:2602.09947.
-- Anonymous. (2025). From Craft to Kernel: A Governance-First Execution Architecture and Semantic ISA for Agentic Computers. arXiv preprint arXiv:2604.18652.
-- Anonymous. (2025). From Agent Loops to Deterministic Graphs: Execution Lineage for Reproducible AI-Native Work. arXiv preprint arXiv:2605.06365.
+- Anonymous. (2024). AutoPLC: Generating Vendor-Aware Structured Text for Programmable Logic Controllers. arXiv preprint arXiv:2412.02410.
+- Anonymous. (2026). Trustworthy Agentic AI Requires Deterministic Architectural Boundaries. arXiv preprint arXiv:2602.09947.
+- Anonymous. (2026). From Craft to Kernel: A Governance-First Execution Architecture and Semantic ISA for Agentic Computers. arXiv preprint arXiv:2604.18652.
+- Anonymous. (2026). From Agent Loops to Deterministic Graphs: Execution Lineage for Reproducible AI-Native Work. arXiv preprint arXiv:2605.06365.
 - Tsunemori, D. (2026a). MA Runtime: A Multi-Agent Runtime with Hardware-Inspired Failsafe Architecture. Preprint. Retrieved from https://github.com/Tsune2034/ma-runtime
 - Tsunemori, D. (2026b). Contradiction-Induced Idea Emergence (CIIE): Measuring Non-Linear Semantic Jumps in Human-AI Dialogue. Preprint. arXiv preprint arXiv:[TBD].
 
