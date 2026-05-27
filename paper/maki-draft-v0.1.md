@@ -97,6 +97,8 @@ Once triggered, the EMO Bus can only be released by an authorized operator (`Tsu
 
 Agent chain execution follows an EtherCAT-style frame model. A `frame` dictionary is initialized at the kernel and passed sequentially through each agent node (researcher → critic → ...). Each agent writes its output to a designated slot in the frame (`frame["slots"]["researcher"] = output`), and the kernel collects the completed frame at chain end. This pattern mirrors EtherCAT's distributed clock frame, which passes through each node on the fieldbus ring and returns to the master with accumulated process data.
 
+**Note (analogy scope)**: The EtherCAT frame chain in MAKI is an *architectural analogy* — it captures the conceptual pattern of sequential, accumulative data passing through a node chain. MAKI does not implement the EtherCAT industrial fieldbus protocol (IEC 61158-12), does not use EtherCAT hardware, and no EtherCAT protocol overhead is measured in this paper. The analogy is used solely to describe the kernel-level frame-passing design pattern.
+
 ### 3.6 Logging Architecture
 
 MAKI implements a three-tier logging system inspired by semiconductor process equipment logging conventions:
@@ -135,7 +137,7 @@ Results are shown in Table 1.
 | critic tokens | 504.9 | 33.3 | 6.6% | 427 | 562 |
 | total tokens | 866.5 | 35.8 | 4.1% | 788 | 922 |
 
-Success rate: 100% (30/30). A-contact used exclusively. EMO Bus: not triggered. First-effect bias: not detected (warmup effective).
+Success rate: 100% (30/30) on this single controlled task. A-contact used exclusively. EMO Bus: not triggered. First-effect bias: not detected (warmup effective). **Note**: This 100% rate reflects kernel stability for a single, short, well-specified task — it is a proof-of-concept validation, not a claim of general reliability across arbitrary task domains.
 
 Figure 1 shows the per-run token consumption for both agents across N=30 runs, illustrating the low variance of the researcher agent (CV = 1.8%) relative to the critic agent (CV = 6.6%). The critic's higher variance is consistent with the variable complexity of evaluation outputs.
 
@@ -162,7 +164,7 @@ Results are shown in Table 2.
 | total CV% | 4.9% | 2.6% | EN more stable |
 | researcher elapsed (s) | 2.2 | 1.7 | −23% |
 
-Success rate: 100% (15/15) for both languages. Figure 2 shows the token distribution comparison between JA and EN runs.
+Success rate: 100% (15/15) for both languages on this single controlled task. Figure 2 shows the token distribution comparison between JA and EN runs.
 
 ![Figure 2: Token Consumption — Japanese vs English (N=15 each)](figures/figure2_bilingual.png)
 
@@ -182,7 +184,7 @@ AIOS does not define a failsafe switching mechanism or an emergency stop bus. MA
 
 ### 5.2 Determinism and Reproducibility
 
-Across N=60 runs, MAKI achieved 100% success rate and CV < 5% for total token consumption. This reproducibility is attributable to the warmup protocol (3 dummy scans eliminating first-effect bias, validated in the N=50 qualification run) and the fixed system prompt architecture (EDS files: `skills/researcher.md`, `skills/critic.md`), which constrains output format and length.
+Across N=60 runs of a single controlled task, MAKI achieved 100% success rate and CV < 5% for total token consumption. This reproducibility is attributable to the warmup protocol (3 dummy scans eliminating first-effect bias, validated in the N=50 qualification run) and the fixed system prompt architecture (EDS files: `skills/researcher.md`, `skills/critic.md`), which constrains output format and length. These results constitute a proof-of-concept validation of the PLC-to-AI transfer architecture; generalizability to diverse task domains is deferred to Phase 2 multi-task evaluation.
 
 ### 5.3 Control Architecture Evolution: From Cascade to Ratio-Mix
 
@@ -237,7 +239,7 @@ Current MAKI implementation uses a single-threaded scan cycle; parallel agent ex
 
 **Single operator**: All N=60 runs were conducted by a single operator (the author). This introduces potential demand characteristics in task selection and data interpretation. Independent replication is required.
 
-**No baseline comparison**: MAKI is not benchmarked against AIOS, LangChain, or AutoGen. The architectural distinctions described in Section 5.1 are qualitative; quantitative performance comparisons are deferred to Phase 2.
+**No baseline comparison**: MAKI is not benchmarked against AIOS, LangChain, AutoGen, or any other agent framework. The architectural distinctions described in Section 5.1 are qualitative; no quantitative performance comparisons (throughput, latency, token efficiency, or task success rate on shared benchmarks) are provided in this paper. The absence of a baseline means that the 100% success rate and CV < 5% figures cannot be interpreted as improvements over any prior system — they characterize MAKI's behavior in isolation only. Quantitative comparative evaluation against AIOS and LangChain on standardized agent benchmarks is the highest-priority item for Phase 2.
 
 ---
 
